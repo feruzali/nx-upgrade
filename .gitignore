@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local device inventory, transfer settings, and credentials.
+devices.yaml
+sftp.yaml
+
+# Common secret files.
+.env
+.env.*
+*.pem
+*.key
+*.p12

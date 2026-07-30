@@ -1,0 +1,20 @@
+# Copy to devices.yaml and replace the sample values with your environment.
+username: admin
+password: CHANGE_ME
+device_type: cisco_nxos
+port: 22
+group: default
+# secret: CHANGE_ME
+
+hosts:
+  - host: 192.0.2.10
+  - host: 192.0.2.11
+
+# Alternate supported format (per-device credentials):
+# - host: 192.0.2.10
+#   username: admin
+#   password: CHANGE_ME
+#   device_type: cisco_nxos
+#   port: 22
+#   group: default
+#   # secret: CHANGE_ME

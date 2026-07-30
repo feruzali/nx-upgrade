@@ -1,0 +1,46 @@
+# Copy to sftp.yaml and replace the sample values with your environment.
+server: 192.0.2.50
+port: 22
+username: CHANGE_ME
+# password: CHANGE_ME
+# The script prompts for the SFTP password at runtime if not specified
+# Absolute path to the image on the SFTP server.
+remote_path: /images/nxos64-cs.10.5.4.M.bin
+
+# Optional. If omitted, the filename is taken from remote_path.
+image_name:
+
+# NX-OS copy destination and management VRF.
+destination_filesystem: "bootflash:"
+vrf: management
+
+# Skip downloading if bootflash already has the image.
+skip_copy_if_exists: true
+
+# Add use-kstack to the NX-OS copy command for faster transfers.
+use_kstack: true
+
+# Set to a value larger than the image size if you want a bootflash free-space guard.
+min_free_mb: 0
+
+# NX-OS install behavior. The script does not run "show install all impact".
+# Default install command is:
+# install all nxos bootflash:<image_name> non-interruptive
+save_config: true
+
+# Optional. If omitted, the script derives 10.5(4) from nxos64-cs.10.5.4.M.bin.
+# expected_version: "10.5(4)"
+
+# Default is: install all nxos bootflash:<image_name> non-interruptive
+# Override only if your platform needs a different command.
+# install_command: "install all nxos bootflash:nxos64-cs.10.5.4.M.bin non-interruptive"
+
+# Long-running network operations.
+copy_timeout: 3600
+install_timeout: 7200
+reload_timeout: 1800
+reload_wait: 180
+reconnect_interval: 30
+
+# Keep upgrades sequential by default. Increase carefully for copy-only staging.
+max_workers: 10
